@@ -1,0 +1,201 @@
+/* Vowel Heist — a dark vault-and-gold look, big readable tiles. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #10182b;
+  color: #f4ead2;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  text-align: center;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.kicker {
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: #e8b84b;
+  margin: 6px 0 0;
+  font-family: Verdana, sans-serif;
+}
+
+h1 {
+  font-size: 76px;
+  line-height: 0.95;
+  margin: 10px 0 12px;
+  color: #f6c945;
+  text-shadow: 0 3px 0 #7a5a12, 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.tagline { font-size: 19px; line-height: 1.5; margin: 8px 0 20px; }
+
+.howto {
+  text-align: left;
+  background: #1a2742;
+  border: 2px solid #e8b84b;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 0 auto 22px;
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.howto.hidden { display: none; }
+
+.howto h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  letter-spacing: 3px;
+  color: #e8b84b;
+  font-family: Verdana, sans-serif;
+}
+
+.howto p { margin: 8px 0; }
+.howto .demo { color: #f6c945; font-weight: bold; letter-spacing: 2px; }
+
+kbd {
+  background: #f4ead2;
+  color: #10182b;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.big-button {
+  background: #e8b84b;
+  color: #10182b;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 34px;
+  font-size: 21px;
+  font-weight: bold;
+  font-family: Verdana, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7a5a12;
+}
+
+.big-button:hover { background: #f6c945; }
+.big-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a5a12; }
+
+.link-button {
+  display: block;
+  margin: 14px auto 0;
+  background: none;
+  border: none;
+  color: #9fb4d8;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.best { color: #e8b84b; font-size: 16px; margin-top: 16px; }
+
+/* ---- play screen ---- */
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: Verdana, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: #f4ead2;
+  margin-bottom: 10px;
+}
+
+.hud #lives-label { color: #ff6b6b; letter-spacing: 2px; }
+
+.timer {
+  position: relative;
+  height: 18px;
+  background: #1a2742;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+#timer-bar {
+  height: 100%;
+  width: 100%;
+  background: #e8b84b;
+  transition: width 1s linear;
+}
+
+#timer-label {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-family: Verdana, sans-serif;
+  color: #f4ead2;
+  font-weight: bold;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.label {
+  letter-spacing: 3px;
+  font-size: 13px;
+  color: #9fb4d8;
+  margin: 14px 0 8px;
+  font-family: Verdana, sans-serif;
+}
+
+.tiles {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tile {
+  width: 52px;
+  height: 56px;
+  line-height: 56px;
+  font-size: 30px;
+  font-weight: bold;
+  font-family: Verdana, sans-serif;
+  border-radius: 8px;
+  background: #1a2742;
+  border: 2px solid #3a4d75;
+  color: #f4ead2;
+}
+
+.tile.clue { color: #f6c945; border-color: #e8b84b; }
+.tile.blank { color: #5b6b8c; border-style: dashed; }
+.tile.typed { border-color: #f4ead2; background: #24345a; }
+.tile.empty { opacity: 0.45; }
+.tile.green { background: #2e9e5b; border-color: #2e9e5b; color: #ffffff; }
+.tile.amber { background: #d99a26; border-color: #d99a26; color: #ffffff; }
+.tile.grey { background: #3a4358; border-color: #3a4358; color: #b9c2d4; }
+
+#guess-history { margin-top: 16px; }
+#guess-history .tiles { margin-bottom: 6px; }
+#guess-history .tile { width: 44px; height: 48px; line-height: 48px; font-size: 25px; }
+
+.message { font-size: 18px; min-height: 26px; color: #f6c945; margin: 12px 0 4px; }
+.hint { font-size: 14px; color: #9fb4d8; margin: 4px 0 0; }
+
+/* ---- end screen ---- */
+
+.big-score {
+  font-size: 84px;
+  font-weight: bold;
+  color: #f6c945;
+  margin: 6px 0 10px;
+  font-family: Verdana, sans-serif;
+}
+
+.final-line { font-size: 18px; margin: 6px 0; }

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist — steal the vowels back</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Title screen: the twist, the rules and the controls, all on screen. -->
+  <section id="screen-title" class="screen active">
+    <p class="kicker">A WORD GAME WITH A TWIST</p>
+    <h1>VOWEL<br>HEIST</h1>
+    <p class="tagline">Somebody stole every vowel in the dictionary.<br>Steal them back — one word at a time.</p>
+    <div class="howto" id="howto">
+      <h2>HOW TO PLAY</h2>
+      <p><strong>The twist:</strong> each word shows up with its vowels stolen — <span class="demo">C_MP_T_R</span>. Only the consonants remain.</p>
+      <p><strong>Your job:</strong> type the full word, vowels included, and press <kbd>Enter</kbd>. Green means the letter sits right, amber means it belongs somewhere else, grey means it is not in the word.</p>
+      <p><strong>The stakes:</strong> 10 words, 3 guesses each, 45 seconds a word, 3 lives. Fast solves and streaks pay extra — 100 points a word, plus a time bonus and +10 per word of your streak.</p>
+      <p><strong>Controls:</strong> type letters on your keyboard, <kbd>Backspace</kbd> to erase, <kbd>Enter</kbd> to submit. Mouse works for the buttons.</p>
+    </div>
+    <button id="start-button" class="big-button">START THE HEIST</button>
+    <button id="how-button" class="link-button">Hide the rules</button>
+    <p id="best-score" class="best"></p>
+  </section>
+
+  <!-- Play screen: skeleton, typed guess, feedback rows, score and timer. -->
+  <section id="screen-play" class="screen">
+    <header class="hud">
+      <span id="round-label">Word 1 of 10</span>
+      <span id="score-label">Score 0</span>
+      <span id="streak-label"></span>
+      <span id="lives-label">♥♥♥</span>
+    </header>
+    <div class="timer"><div id="timer-bar"></div><span id="timer-label">45s</span></div>
+    <p class="label">THE STOLEN WORD</p>
+    <div id="skeleton"></div>
+    <p class="label">YOUR GUESS — TYPE THE FULL WORD</p>
+    <div id="input-row"></div>
+    <div id="guess-history"></div>
+    <p id="message" class="message"></p>
+    <p id="hint" class="hint"></p>
+  </section>
+
+  <!-- End screen: the score and how many words were rebuilt. -->
+  <section id="screen-end" class="screen">
+    <h1 id="end-title">HEIST FOILED!</h1>
+    <p id="end-line" class="tagline"></p>
+    <p class="label">FINAL SCORE</p>
+    <p id="final-score" class="big-score">0</p>
+    <p id="final-words" class="final-line"></p>
+    <p id="final-streak" class="final-line"></p>
+    <button id="again-button" class="big-button">PLAY AGAIN</button>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
